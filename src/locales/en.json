@@ -1,7 +1,10 @@
 {
   "fearGreed.title": "Fear & Greed",
   "fearGreed.market": "Crypto market sentiment",
-  "fearGreed.checked": "Last checked {time}",
+  "fearGreed.index": "Fear & Greed Index",
+  "fearGreed.description": "The index measures crypto market sentiment from 0 (extreme fear) to 100 (extreme greed).",
+  "fearGreed.daily": "Daily refresh",
+  "fearGreed.checked": "Last checked",
   "fearGreed.credit": "Data provided by CoinGecko",
   "fearGreed.extremeFear": "Extreme Fear",
   "fearGreed.fear": "Fear",

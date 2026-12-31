@@ -1,7 +1,10 @@
 {
   "fearGreed.title": "Miedo y codicia",
   "fearGreed.market": "Sentimiento del mercado de criptomonedas",
-  "fearGreed.checked": "Última comprobación el {time}",
+  "fearGreed.index": "Índice de miedo y codicia",
+  "fearGreed.description": "El índice mide el sentimiento del mercado de criptomonedas de 0 (miedo extremo) a 100 (codicia extrema).",
+  "fearGreed.daily": "Actualización diaria",
+  "fearGreed.checked": "Última comprobación",
   "fearGreed.credit": "Datos proporcionados por CoinGecko",
   "fearGreed.extremeFear": "Miedo extremo",
   "fearGreed.fear": "Miedo",

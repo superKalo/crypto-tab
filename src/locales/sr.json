@@ -1,7 +1,10 @@
 {
   "fearGreed.title": "Страх и похлепа",
   "fearGreed.market": "Расположење на тржишту криптовалута",
-  "fearGreed.checked": "Последња провера {time}",
+  "fearGreed.index": "Индекс страха и похлепе",
+  "fearGreed.description": "Индекс мери расположење на тржишту криптовалута од 0 (екстремни страх) до 100 (екстремна похлепа).",
+  "fearGreed.daily": "Дневно ажурирање",
+  "fearGreed.checked": "Последња провера",
   "fearGreed.credit": "Податке обезбеђује CoinGecko",
   "fearGreed.extremeFear": "Екстремни страх",
   "fearGreed.fear": "Страх",

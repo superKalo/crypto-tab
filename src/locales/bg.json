@@ -1,7 +1,10 @@
 {
   "fearGreed.title": "Страх и алчност",
   "fearGreed.market": "Нагласи на криптопазара",
-  "fearGreed.checked": "Последна проверка на {time}",
+  "fearGreed.index": "Индекс „Страх и алчност“",
+  "fearGreed.description": "Индексът измерва нагласите на криптопазара от 0 (краен страх) до 100 (крайна алчност).",
+  "fearGreed.daily": "Ежедневно обновяване",
+  "fearGreed.checked": "Последна проверка",
   "fearGreed.credit": "Данни от CoinGecko",
   "fearGreed.extremeFear": "Краен страх",
   "fearGreed.fear": "Страх",

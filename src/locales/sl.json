@@ -1,7 +1,10 @@
 {
   "fearGreed.title": "Strah in pohlep",
   "fearGreed.market": "Razpoloženje na trgu kriptovalut",
-  "fearGreed.checked": "Nazadnje preverjeno {time}",
+  "fearGreed.index": "Indeks strahu in pohlepa",
+  "fearGreed.description": "Indeks meri razpoloženje na trgu kriptovalut od 0 (izjemen strah) do 100 (izjemen pohlep).",
+  "fearGreed.daily": "Dnevna posodobitev",
+  "fearGreed.checked": "Nazadnje preverjeno",
   "fearGreed.credit": "Vir podatkov je CoinGecko",
   "fearGreed.extremeFear": "Skrajni strah",
   "fearGreed.fear": "Strah",

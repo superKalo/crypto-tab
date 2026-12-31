@@ -1,7 +1,10 @@
 {
   "fearGreed.title": "Peur et avidité",
   "fearGreed.market": "Sentiment du marché des cryptomonnaies",
-  "fearGreed.checked": "Dernière vérification le {time}",
+  "fearGreed.index": "Indice de peur et d’avidité",
+  "fearGreed.description": "L’indice mesure le sentiment du marché crypto de 0 (peur extrême) à 100 (avidité extrême).",
+  "fearGreed.daily": "Mise à jour quotidienne",
+  "fearGreed.checked": "Dernière vérification",
   "fearGreed.credit": "Données fournies par CoinGecko",
   "fearGreed.extremeFear": "Peur extrême",
   "fearGreed.fear": "Peur",

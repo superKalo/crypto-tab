@@ -371,15 +371,37 @@
           <span id="fear-greed-label"></span>
         </div>
         <div id="fear-greed-details" class="update-details update-details-compact" role="tooltip">
-          <div class="update-details-row">
-            <strong id="fear-greed-title" data-i18n="fearGreed.title">Fear &amp; Greed</strong>
-            <span id="fear-greed-scale" class="update-details-time"></span>
+          <div class="update-details-section">
+            <div class="update-details-row">
+              <strong
+                id="fear-greed-title"
+                class="update-details-title"
+                data-i18n="fearGreed.index"
+              >
+                Fear &amp; Greed Index
+              </strong>
+              <span id="fear-greed-scale" class="update-details-time"></span>
+            </div>
+            <span class="update-details-description" data-i18n="fearGreed.description">
+              The index measures crypto market sentiment from 0 (extreme fear) to 100 (extreme
+              greed).
+            </span>
+            <span id="fear-greed-stale" data-i18n="status.refreshFailed" hidden></span>
           </div>
-          <span id="fear-greed-updated" class="update-details-description"></span>
-          <span id="fear-greed-stale" data-i18n="status.refreshFailed" hidden></span>
-          <span class="update-details-description" data-i18n="fearGreed.credit"
-            >Data provided by CoinGecko</span
-          >
+          <div class="update-details-section">
+            <div class="update-details-row">
+              <div>
+                <div class="update-details-footnote" data-i18n="fearGreed.daily">Daily refresh</div>
+                <time id="fear-greed-refresh" class="update-details-time"></time>
+              </div>
+              <div class="fear-greed-checked">
+                <div class="update-details-footnote" data-i18n="fearGreed.checked">
+                  Last checked
+                </div>
+                <time id="fear-greed-updated" class="update-details-time"></time>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 

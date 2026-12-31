@@ -593,9 +593,14 @@ small {
     width: max-content;
 }
 .fear-greed .update-details {
-    width: max-content;
     left: 0;
     transform: none;
+}
+.fear-greed-checked {
+    text-align: right;
+}
+.fear-greed-checked .update-details-time {
+    white-space: normal;
 }
 .footer-action {
     box-sizing: border-box;

@@ -1,7 +1,10 @@
 {
   "fearGreed.title": "Ketakutan & Keserakahan",
   "fearGreed.market": "Sentimen pasar kripto",
-  "fearGreed.checked": "Terakhir diperiksa {time}",
+  "fearGreed.index": "Indeks Ketakutan & Keserakahan",
+  "fearGreed.description": "Indeks ini mengukur sentimen pasar kripto dari 0 (ketakutan ekstrem) hingga 100 (keserakahan ekstrem).",
+  "fearGreed.daily": "Pembaruan harian",
+  "fearGreed.checked": "Terakhir diperiksa",
   "fearGreed.credit": "Data disediakan oleh CoinGecko",
   "fearGreed.extremeFear": "Ketakutan ekstrem",
   "fearGreed.fear": "Ketakutan",

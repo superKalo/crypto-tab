@@ -1,7 +1,10 @@
 {
   "fearGreed.title": "Angst und Gier",
   "fearGreed.market": "Stimmung am Kryptomarkt",
-  "fearGreed.checked": "Zuletzt geprüft am {time}",
+  "fearGreed.index": "Angst- und Gierindex",
+  "fearGreed.description": "Der Index misst die Stimmung am Kryptomarkt von 0 (extreme Angst) bis 100 (extreme Gier).",
+  "fearGreed.daily": "Tägliche Aktualisierung",
+  "fearGreed.checked": "Zuletzt geprüft",
   "fearGreed.credit": "Daten von CoinGecko",
   "fearGreed.extremeFear": "Extreme Angst",
   "fearGreed.fear": "Angst",

@@ -416,14 +416,19 @@ window.App.Crypto = {
             return;
         }
 
-        const time = this.formatUpdateTime(result.lastFetched, {
+        const nextRefresh = App.CryptoTokens.getNextRefreshAt('FEAR_GREED', Date.now());
+        const refresh = document.getElementById('fear-greed-refresh');
+        refresh.dateTime = new Date(nextRefresh).toISOString();
+        refresh.textContent = this.formatUpdateTime(nextRefresh, { timeStyle: 'short' });
+
+        const checked = document.getElementById('fear-greed-updated');
+        checked.dateTime = new Date(result.lastFetched).toISOString();
+        checked.textContent = this.formatUpdateTime(result.lastFetched, {
             dateStyle: 'medium',
             timeStyle: 'short',
         });
-        document.getElementById('fear-greed-updated').textContent = App.I18n.t(
-            'fearGreed.checked',
-            { time }
-        );
+        checked.classList.toggle('positive', !result.isStale);
+        checked.classList.toggle('negative', result.isStale);
         document.getElementById('fear-greed-stale').hidden = !result.isStale;
     },
 

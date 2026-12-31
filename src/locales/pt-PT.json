@@ -1,7 +1,10 @@
 {
   "fearGreed.title": "Medo e ganância",
   "fearGreed.market": "Sentimento do mercado de criptomoedas",
-  "fearGreed.checked": "Última verificação em {time}",
+  "fearGreed.index": "Índice de Medo e Ganância",
+  "fearGreed.description": "O índice mede o sentimento do mercado de criptomoedas de 0 (medo extremo) a 100 (ganância extrema).",
+  "fearGreed.daily": "Atualização diária",
+  "fearGreed.checked": "Última verificação",
   "fearGreed.credit": "Dados fornecidos pela CoinGecko",
   "fearGreed.extremeFear": "Medo extremo",
   "fearGreed.fear": "Medo",

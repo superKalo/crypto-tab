@@ -1,7 +1,10 @@
 {
   "fearGreed.title": "Strach i chciwość",
   "fearGreed.market": "Nastroje na rynku kryptowalut",
-  "fearGreed.checked": "Ostatnio sprawdzono {time}",
+  "fearGreed.index": "Indeks strachu i chciwości",
+  "fearGreed.description": "Indeks mierzy nastroje na rynku kryptowalut w skali od 0 (skrajny strach) do 100 (skrajna chciwość).",
+  "fearGreed.daily": "Codzienna aktualizacja",
+  "fearGreed.checked": "Ostatnio sprawdzono",
   "fearGreed.credit": "Dane dostarcza CoinGecko",
   "fearGreed.extremeFear": "Skrajny strach",
   "fearGreed.fear": "Strach",
