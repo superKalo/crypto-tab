@@ -315,6 +315,96 @@
         </span>
       </div>
 
+      <div class="fear-greed update-trigger" id="fear-greed" hidden>
+        <div
+          class="fear-greed-meter"
+          role="meter"
+          tabindex="0"
+          aria-labelledby="fear-greed-title"
+          aria-describedby="fear-greed-details"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <svg width="84" height="66" viewBox="0 0 84 66" aria-hidden="true" focusable="false">
+            <defs>
+              <path id="fear-greed-arc" d="M10.82 60 A36 36 0 1 1 73.18 60" pathLength="100" />
+            </defs>
+            <g fill="none" stroke-width="5" stroke-linecap="round">
+              <!-- Leave a five-unit gap around CoinGecko's 30/45/55/70 boundaries. -->
+              <use href="#fear-greed-arc" stroke="#ed5d55" stroke-dasharray="28 100" />
+              <use
+                href="#fear-greed-arc"
+                stroke="#f59b46"
+                stroke-dasharray="10 100"
+                stroke-dashoffset="-33"
+              />
+              <use
+                href="#fear-greed-arc"
+                stroke="#eec543"
+                stroke-dasharray="5 100"
+                stroke-dashoffset="-48"
+              />
+              <use
+                href="#fear-greed-arc"
+                stroke="#94c856"
+                stroke-dasharray="10 100"
+                stroke-dashoffset="-58"
+              />
+              <use
+                href="#fear-greed-arc"
+                stroke="#31b380"
+                stroke-dasharray="27 100"
+                stroke-dashoffset="-73"
+              />
+            </g>
+            <circle
+              id="fear-greed-marker"
+              cx="42"
+              cy="6"
+              r="5"
+              fill="currentColor"
+              stroke="var(--background-color)"
+              stroke-width="2"
+            />
+          </svg>
+          <strong id="fear-greed-score"></strong>
+          <span id="fear-greed-label"></span>
+        </div>
+        <div id="fear-greed-details" class="update-details update-details-compact" role="tooltip">
+          <div class="update-details-section">
+            <div class="update-details-row">
+              <strong
+                id="fear-greed-title"
+                class="update-details-title"
+                data-i18n="fearGreed.index"
+              >
+                Fear &amp; Greed Index
+              </strong>
+              <span id="fear-greed-scale" class="update-details-time"></span>
+            </div>
+            <span class="update-details-description" data-i18n="fearGreed.description">
+              The index measures crypto market sentiment from 0 (extreme fear) to 100 (extreme
+              greed).
+            </span>
+            <span id="fear-greed-stale" data-i18n="status.refreshFailed" hidden></span>
+          </div>
+          <div class="update-details-section">
+            <div class="update-details-row">
+              <div>
+                <div class="update-details-footnote" data-i18n="fearGreed.daily">Daily refresh</div>
+                <time id="fear-greed-refresh" class="update-details-time"></time>
+              </div>
+              <div class="fear-greed-checked">
+                <div class="update-details-footnote" data-i18n="fearGreed.checked">
+                  Last checked
+                </div>
+                <time id="fear-greed-updated" class="update-details-time"></time>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div id="settings-panel" class="settings hidden" aria-labelledby="settings-title">
         <div class="settings-header">
           <h2 id="settings-title" class="settings-title" data-i18n="ui.customize">Customize</h2>
@@ -645,14 +735,37 @@
                 </div>
               </div>
             </fieldset>
-            <div class="color-row celebration-row">
+            <div class="color-row switch-row">
+              <label class="color-label-group" for="fear-greed-enabled">
+                <span id="fear-greed-setting" class="color-label" data-i18n="fearGreed.title">
+                  Fear &amp; Greed
+                </span>
+                <span id="fear-greed-description" class="switch-description">
+                  <span data-i18n="fearGreed.market">Crypto market sentiment</span> · CoinGecko
+                </span>
+              </label>
+              <span class="color-control settings-switch">
+                <input
+                  id="fear-greed-enabled"
+                  name="fearGreedEnabled"
+                  type="checkbox"
+                  role="switch"
+                  aria-labelledby="fear-greed-setting"
+                  aria-describedby="fear-greed-description"
+                  checked
+                  disabled
+                />
+                <span class="settings-switch-track" aria-hidden="true"></span>
+              </span>
+            </div>
+            <div class="color-row switch-row">
               <label class="color-label-group" for="celebration-enabled">
                 <span id="celebration-label" class="color-label" data-i18n="celebration.title">
                   Celebration Mode
                 </span>
                 <span
                   id="celebration-description"
-                  class="celebration-description"
+                  class="switch-description"
                   data-i18n="celebration.description"
                 >
                   Shows a rocket when the selected token is up at least 5% over the past 24 hours.
@@ -667,9 +780,10 @@
               >
                 Preview
               </button>
-              <span class="color-control celebration-switch">
+              <span class="color-control settings-switch">
                 <input
                   id="celebration-enabled"
+                  name="celebrationEnabled"
                   type="checkbox"
                   role="switch"
                   aria-labelledby="celebration-label"
@@ -677,7 +791,7 @@
                   checked
                   disabled
                 />
-                <span class="celebration-switch-track" aria-hidden="true"></span>
+                <span class="settings-switch-track" aria-hidden="true"></span>
               </span>
             </div>
           </section>
@@ -808,6 +922,30 @@
             lowest prices recorded during the selected period.
           </p>
         </section>
+        <p class="about-story">
+          <span data-i18n="fearGreed.title">Fear &amp; Greed</span> ·
+          <a
+            href="https://www.coingecko.com/en/charts/fear-and-greed-index"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span data-i18n="fearGreed.credit">Data provided by CoinGecko</span>
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 3h6v6M10 14 21 3" />
+              <path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6" />
+            </svg>
+          </a>
+        </p>
         <section class="about-contributors" aria-labelledby="contributors-title">
           <h3 id="contributors-title" data-i18n="about.contributors">Contributors</h3>
           <ul class="contributors">

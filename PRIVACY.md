@@ -1,12 +1,13 @@
 # Crypto Tab Privacy Policy
 
-Last updated: October 18, 2026
+Last updated: December 31, 2026
 
 ## 1. Scope and purpose
 
 This policy covers the Crypto Tab browser extension distributed through the Chrome Web Store and
-Firefox Add-ons (AMO). It describes data handling by the extension and its requests to the Crypto Tab
-price API. It does not cover browsing the separate Crypto Tab website or external websites.
+Firefox Add-ons (AMO). It describes how the extension stores data and requests prices from Crypto Tab
+and the Fear & Greed Index from CoinGecko. It does not cover browsing the separate Crypto Tab website
+or external websites.
 
 Crypto Tab replaces your browser's New Tab page with cryptocurrency prices, historical price charts,
 and a clock. You can choose a cryptocurrency, chart period, theme, price colors, and clock format.
@@ -19,6 +20,7 @@ Crypto Tab uses your browser's local extension storage to save:
 -   Your selected cryptocurrency and chart period.
 -   Your theme, price colors, and 12-hour or 24-hour clock preference.
 -   Whether you have dismissed the introductory token-selection hint.
+-   Whether the Fear & Greed Index is enabled, its cached reading and the last successful check time.
 -   Cached public cryptocurrency prices and charts, together with cache update timestamps.
 -   Internal state needed to maintain compatibility when the extension is updated.
 
@@ -31,7 +33,9 @@ The clock uses your device's time locally. Theme settings, colors, clock prefere
 are not sent to the price API. Your selected cryptocurrency and requested chart period are included
 in price requests as described below.
 
-## 3. Price requests and server data
+## 3. Market data requests
+
+### Cryptocurrency prices
 
 To display prices, the extension sends HTTPS requests to `https://api.crypto-tab.com`. Requests
 identify the cryptocurrency and the data needed, such as its current price or historical prices
@@ -53,6 +57,16 @@ The price API maintains a database of public market prices. It retrieves market 
 on a schedule and serves stored prices to the extension. These server-to-server requests do not
 forward your IP address, browser headers, or local preferences to CoinGecko.
 
+### Fear & Greed Index
+
+The market-wide index is on by default. When a Crypto Tab page is visible and the cached reading
+is missing or due for its daily refresh, the extension requests the index directly from
+`https://api.coingecko.com/api/v3/global`. Failed requests may be retried.
+
+CoinGecko receives your IP address and standard browser request headers. The request omits cookies
+and the referring page URL. It does not include your chosen cryptocurrency, chart period or other
+preferences. Turn off Fear & Greed in Customize to stop future direct requests to CoinGecko.
+
 ## 4. Tracking and sensitive information
 
 The extension contains no analytics, advertising, fingerprinting, tracking cookies, or automated
@@ -68,7 +82,7 @@ public cryptocurrency prices does not require access to your personal financial 
 
 Crypto Tab requests:
 
--   **Storage:** to save the local preferences, cached prices, and internal state described above.
+-   **Storage:** to save the local preferences, cached market data, and internal state described above.
 -   **Access to `https://api.crypto-tab.com/*`:** to retrieve cryptocurrency prices over HTTPS.
 
 The extension also declares a New Tab page replacement so that opening a new tab displays Crypto Tab.
@@ -95,11 +109,11 @@ keys, seed phrases, or other sensitive information in support messages or public
 
 ## 7. Retention and your choices
 
-Local preferences remain until changed or removed. Cached prices are replaced as fresh data is
-fetched; older cached values may remain to display prices if a request fails.
+Local preferences remain until changed or removed. Fresh data replaces cached prices and index
+readings. Older values may remain on your device and be displayed if a request fails.
 
 You can change preferences in Crypto Tab's settings. Removing the extension through your browser
-removes its local extension storage. Disabling or removing the extension stops future price requests
+removes its local extension storage. Disabling or removing the extension stops future market data requests
 from it. Removing local data does not delete any server-side request logs described in section 3.
 
 For questions about data handling or requests concerning information you have sent us, contact the

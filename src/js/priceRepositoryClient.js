@@ -15,7 +15,7 @@ window.App.PriceRepositoryClient = class PriceRepositoryClient {
     async getData(cryptoType, period) {
         const repositoryKey = this.getRepositoryKey(cryptoType, period);
 
-        if (!App.CryptoTokens.getEndpointPath(cryptoType, period)) {
+        if (!App.CryptoTokens.isRepositoryRequest(cryptoType, period)) {
             return this.createFailureResult(
                 repositoryKey,
                 new Error(`Unsupported price request: ${cryptoType}/${period}`)

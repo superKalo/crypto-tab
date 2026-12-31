@@ -9,6 +9,18 @@ window.App.SettingsPanel = (function () {
     let aboutDialog;
     let aboutButton;
     const changedPreferences = new Set();
+    const switches = [
+        {
+            key: 'fearGreedEnabled',
+            input: document.getElementById('fear-greed-enabled'),
+            apply: (enabled) => App.Crypto.setFearGreedEnabled(enabled),
+        },
+        {
+            key: 'celebrationEnabled',
+            input: document.getElementById('celebration-enabled'),
+            apply: (enabled) => App.Crypto.setCelebrationEnabled(enabled),
+        },
+    ];
 
     // Keep the stored default as a marker for the theme's positive color.
     const DEFAULT_UP_COLOR = '#61ca00';
@@ -107,16 +119,17 @@ window.App.SettingsPanel = (function () {
             window.App.Clock.updateFormat(newFormat);
         });
 
-        const celebrationToggle = document.getElementById('celebration-enabled');
-        celebrationToggle.addEventListener('change', async () => {
-            const enabled = celebrationToggle.checked;
-            celebrationToggle.disabled = true;
-            const saved = await App.Settings.set('celebrationEnabled', enabled);
-            if (saved) {
-                App.Crypto.setCelebrationEnabled(enabled);
-            }
-            celebrationToggle.checked = App.Crypto.celebrationEnabled !== false;
-            celebrationToggle.disabled = false;
+        switches.forEach(({ key, input, apply }) => {
+            input.addEventListener('change', async () => {
+                const enabled = input.checked;
+                input.disabled = true;
+                const saved = await App.Settings.set(key, enabled);
+                if (saved) {
+                    apply(enabled);
+                }
+                input.checked = App.Crypto[key] !== false;
+                input.disabled = false;
+            });
         });
         document.getElementById('celebration-preview').addEventListener('click', () => {
             if (App.Crypto.celebration?.setPreview(true)) {
@@ -196,10 +209,12 @@ window.App.SettingsPanel = (function () {
         document.addEventListener('click', handleOutsideClick);
 
         window.App.Settings.subscribe((settings, changedKeys) => {
-            if (changedKeys.includes('celebrationEnabled')) {
-                changedPreferences.add('celebrationEnabled');
-                celebrationToggle.checked = settings.celebrationEnabled !== false;
-            }
+            switches.forEach(({ key, input }) => {
+                if (changedKeys.includes(key)) {
+                    changedPreferences.add(key);
+                    input.checked = settings[key] !== false;
+                }
+            });
             if (changedKeys.includes('clockFormat')) {
                 changedPreferences.add('clockFormat');
                 renderClockFormat(settings.clockFormat);
@@ -300,11 +315,12 @@ window.App.SettingsPanel = (function () {
                 : window.App.CryptoTokens.getDefaultToken();
             renderSelectedToken(window.App.Crypto.currentCrypto || cryptoType);
 
-            const celebrationToggle = document.getElementById('celebration-enabled');
-            if (!changedPreferences.has('celebrationEnabled')) {
-                celebrationToggle.checked = settings.celebrationEnabled !== false;
-            }
-            celebrationToggle.disabled = false;
+            switches.forEach(({ key, input }) => {
+                if (!changedPreferences.has(key)) {
+                    input.checked = settings[key] !== false;
+                }
+                input.disabled = false;
+            });
             if (!changedPreferences.has('clockFormat')) {
                 renderClockFormat(settings.clockFormat);
             }

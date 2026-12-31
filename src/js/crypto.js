@@ -29,6 +29,9 @@ window.App.Crypto = {
     tokenPicker: null,
     celebrationDayChange: null,
 
+    fearGreedGeneration: 0,
+    fearGreedNextCheck: 0,
+
     async init() {
         if (this.isInitialized) {
             return;
@@ -57,6 +60,7 @@ window.App.Crypto = {
         this.repositoryClient = new App.PriceRepositoryClient();
 
         const settings = await App.Settings.get();
+        this.setFearGreedEnabled(settings.fearGreedEnabled);
         this.celebrationEnabled = settings.celebrationEnabled !== false;
         this.currentCrypto = App.CryptoTokens.isSupportedToken(settings.cryptoType)
             ? settings.cryptoType
@@ -102,7 +106,12 @@ window.App.Crypto = {
 
         const tooltipTriggers = document.querySelectorAll('.update-trigger');
         tooltipTriggers.forEach((trigger) => {
-            const showTooltip = () => trigger.classList.remove('tooltip-dismissed');
+            const showTooltip = () => {
+                // A focused indicator can stay active while the pointer moves to its neighbor.
+                tooltipTriggers.forEach((item) => {
+                    item.classList.toggle('tooltip-dismissed', item !== trigger);
+                });
+            };
             trigger.addEventListener('mouseenter', showTooltip);
             trigger.addEventListener('focusin', showTooltip);
         });
@@ -115,7 +124,10 @@ window.App.Crypto = {
         };
         document.addEventListener('keydown', this.handleTooltipEscape);
 
-        this.handleClockFormatChange = () => this.updateLastUpdated();
+        this.handleClockFormatChange = () => {
+            this.updateLastUpdated();
+            this.renderFearGreedTime();
+        };
         window.addEventListener('clockformatchange', this.handleClockFormatChange);
 
         this.handleVisibilityChange = () => {
@@ -181,6 +193,9 @@ window.App.Crypto = {
     },
 
     applySettings(settings, changedKeys) {
+        if (changedKeys.includes('fearGreedEnabled')) {
+            this.setFearGreedEnabled(settings.fearGreedEnabled);
+        }
         if (changedKeys.includes('celebrationEnabled')) {
             this.setCelebrationEnabled(settings.celebrationEnabled);
         }
@@ -326,6 +341,95 @@ window.App.Crypto = {
         this.renderPriceHeading(this.priceHeadingKey || 'price.headingLoading');
         this.tokenPicker?.renderSelected(this.currentCrypto);
         App.SettingsPanel?.renderSelectedToken(this.currentCrypto);
+    },
+
+    setFearGreedEnabled(enabled) {
+        this.fearGreedEnabled = enabled !== false;
+        if (!this.fearGreedEnabled) {
+            this.fearGreedGeneration += 1;
+            this.fearGreedNextCheck = 0;
+            document.getElementById('fear-greed').hidden = true;
+            return;
+        }
+
+        this.refreshFearGreed();
+    },
+
+    async refreshFearGreed() {
+        const policy = App.CryptoTokens.getRefreshPolicy('FEAR_GREED');
+        if (
+            !policy ||
+            !this.fearGreedEnabled ||
+            document.hidden ||
+            Date.now() < this.fearGreedNextCheck
+        ) {
+            return;
+        }
+
+        // The market reading survives token and chart changes, but not a disabled indicator.
+        const generation = ++this.fearGreedGeneration;
+        const result = await this.repositoryClient.getData('market', 'FEAR_GREED');
+        if (!this.isInitialized || generation !== this.fearGreedGeneration) {
+            return;
+        }
+
+        this.fearGreedNextCheck =
+            result.ok && !result.isStale
+                ? App.CryptoTokens.getNextRefreshAt('FEAR_GREED', result.lastFetched)
+                : Date.now() + policy.retryInterval;
+        this.setRepositoryStatus('market', 'FEAR_GREED', result);
+        this.renderFearGreed(result);
+    },
+
+    renderFearGreed(result) {
+        const indicator = document.getElementById('fear-greed');
+        indicator.hidden = !result.ok;
+        if (!result.ok) {
+            return;
+        }
+
+        const { value, band } = result.data;
+        const label = App.I18n.t(`fearGreed.${band}`);
+        const meter = indicator.querySelector('[role="meter"]');
+        meter.setAttribute('aria-valuenow', value);
+        meter.setAttribute('aria-valuetext', `${value}/100 · ${label}`);
+        document.getElementById('fear-greed-score').textContent = value;
+        const reading = document.getElementById('fear-greed-label');
+        reading.textContent = label;
+        // Only move the label below the arc if a single translated word cannot fit.
+        meter.classList.remove('long-label');
+        if (reading.offsetWidth > 54) {
+            meter.classList.add('long-label');
+        }
+        document.getElementById('fear-greed-scale').textContent = `${value} / 100`;
+        // The 240° arc is centered on 50, directly above the score.
+        const angle = (value / 100 - 0.5) * 240;
+        document
+            .getElementById('fear-greed-marker')
+            .setAttribute('transform', `rotate(${angle} 42 42)`);
+        this.renderFearGreedTime();
+    },
+
+    renderFearGreedTime() {
+        const result = this.getRepositoryStatus('market', 'FEAR_GREED');
+        if (!result?.ok) {
+            return;
+        }
+
+        const nextRefresh = App.CryptoTokens.getNextRefreshAt('FEAR_GREED', Date.now());
+        const refresh = document.getElementById('fear-greed-refresh');
+        refresh.dateTime = new Date(nextRefresh).toISOString();
+        refresh.textContent = this.formatUpdateTime(nextRefresh, { timeStyle: 'short' });
+
+        const checked = document.getElementById('fear-greed-updated');
+        checked.dateTime = new Date(result.lastFetched).toISOString();
+        checked.textContent = this.formatUpdateTime(result.lastFetched, {
+            dateStyle: 'medium',
+            timeStyle: 'short',
+        });
+        checked.classList.toggle('positive', !result.isStale);
+        checked.classList.toggle('negative', result.isStale);
+        document.getElementById('fear-greed-stale').hidden = !result.isStale;
     },
 
     setCelebrationEnabled(enabled) {
@@ -683,11 +787,14 @@ window.App.Crypto = {
 
     refreshActiveData() {
         this.loadActiveData(this.requestGeneration);
+        this.refreshFearGreed();
         this.updateLastUpdated();
     },
 
     destroy() {
         this.isInitialized = false;
+        this.fearGreedGeneration += 1;
+        this.fearGreedNextCheck = 0;
         this.celebrationDayChange = null;
         this.celebration?.destroy();
         if (this.refreshTimer) {
