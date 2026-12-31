@@ -1,4 +1,13 @@
 {
+  "fearGreed.title": "恐怖・強欲指数",
+  "fearGreed.market": "暗号資産市場全体の心理",
+  "fearGreed.checked": "最終確認日時 {time}",
+  "fearGreed.credit": "データ提供元 CoinGecko",
+  "fearGreed.extremeFear": "極度の恐怖",
+  "fearGreed.fear": "恐怖",
+  "fearGreed.neutral": "中立",
+  "fearGreed.greed": "強欲",
+  "fearGreed.extremeGreed": "極度の強欲",
   "celebration.title": "お祝いモード",
   "celebration.description": "選択中の暗号資産の価格が過去24時間で5%以上上昇すると、ロケットが表示されます。",
   "celebration.rocketLabel": "価格上昇を祝うロケット",

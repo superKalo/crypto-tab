@@ -114,6 +114,13 @@ globalThis.App.CryptoTokens = {
     },
 
     REFRESH_POLICIES: {
+        FEAR_GREED: {
+            // CoinGecko publishes the previous UTC day's reading around 03:00 UTC.
+            interval: 24 * 60 * 60 * 1000,
+            alignToClock: true,
+            offset: (3 * 60 + 15) * 60 * 1000,
+            retryInterval: 15 * 60 * 1000,
+        },
         NOW: {
             interval: 3 * 60 * 1000,
             alignToClock: false,
@@ -167,8 +174,9 @@ globalThis.App.CryptoTokens = {
             return null;
         }
 
+        const offset = policy.offset ?? 0;
         return policy.alignToClock
-            ? (Math.floor(lastFetched / policy.interval) + 1) * policy.interval
+            ? (Math.floor((lastFetched - offset) / policy.interval) + 1) * policy.interval + offset
             : lastFetched + policy.interval;
     },
 
@@ -203,6 +211,13 @@ globalThis.App.CryptoTokens = {
 
     isChartPeriod(period) {
         return Object.prototype.hasOwnProperty.call(this.PERIODS, period);
+    },
+
+    isRepositoryRequest(tokenId, period) {
+        // The global index is neither a selectable token nor a chart period.
+        return period === 'FEAR_GREED'
+            ? tokenId === 'market'
+            : Boolean(this.getEndpointPath(tokenId, period));
     },
 
     getEndpointPath(tokenId, period) {

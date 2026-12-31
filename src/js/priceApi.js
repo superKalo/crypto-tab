@@ -68,23 +68,66 @@ globalThis.App.PriceApi = (function () {
         }
     }
 
-    async function getPriceData(period, cryptoType) {
-        const endpointPath = validateRequest(period, cryptoType);
+    async function fetchJson(url, options = {}) {
         const signal =
             typeof AbortSignal.timeout === 'function'
                 ? AbortSignal.timeout(REQUEST_TIMEOUT)
                 : undefined;
         // The signal also bounds reading the response body.
-        const response = await fetch(`${API_BASE_URL}/${endpointPath}`, { signal });
+        const response = await fetch(url, { ...options, signal });
 
         if (!response.ok) {
             throw new Error(`The price API responded with HTTP ${response.status}`);
         }
 
-        return normalizeResponse(await response.json(), period);
+        return response.json();
+    }
+
+    const sentiments = {
+        extreme_fear: 'extremeFear',
+        fear: 'fear',
+        neutral: 'neutral',
+        greed: 'greed',
+        extreme_greed: 'extremeGreed',
+    };
+
+    function isValidFearGreed(data) {
+        return (
+            Number.isInteger(data?.value) &&
+            data.value >= 0 &&
+            data.value <= 100 &&
+            Object.values(sentiments).includes(data.band)
+        );
+    }
+
+    async function getFearGreed() {
+        const response = await fetchJson('https://api.coingecko.com/api/v3/global', {
+            credentials: 'omit',
+            referrerPolicy: 'no-referrer',
+        });
+        const index = response?.data?.fear_and_greed_index;
+        const reading = {
+            value: normalizeNumber(index?.value),
+            band: typeof index?.sentiment === 'string' ? sentiments[index.sentiment] : null,
+        };
+        if (!isValidFearGreed(reading)) {
+            throw new Error('Invalid CoinGecko Fear & Greed Index');
+        }
+
+        // The global updated_at field is not a publication time for this daily index.
+        return reading;
+    }
+
+    async function getPriceData(period, cryptoType) {
+        if (period === 'FEAR_GREED' && cryptoType === 'market') {
+            return getFearGreed();
+        }
+        const endpointPath = validateRequest(period, cryptoType);
+        return normalizeResponse(await fetchJson(`${API_BASE_URL}/${endpointPath}`), period);
     }
 
     return {
         getPriceData,
+        isValidFearGreed,
     };
 })();

@@ -1,4 +1,13 @@
 {
+  "fearGreed.title": "Miedo y codicia",
+  "fearGreed.market": "Sentimiento del mercado de criptomonedas",
+  "fearGreed.checked": "Última comprobación el {time}",
+  "fearGreed.credit": "Datos proporcionados por CoinGecko",
+  "fearGreed.extremeFear": "Miedo extremo",
+  "fearGreed.fear": "Miedo",
+  "fearGreed.neutral": "Neutral",
+  "fearGreed.greed": "Codicia",
+  "fearGreed.extremeGreed": "Codicia extrema",
   "celebration.title": "Modo celebración",
   "celebration.description": "Muestra un cohete si la criptomoneda seleccionada sube al menos un 5% en las últimas 24 horas.",
   "celebration.rocketLabel": "Cohete por subida de precio",

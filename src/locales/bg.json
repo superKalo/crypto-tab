@@ -1,4 +1,13 @@
 {
+  "fearGreed.title": "Страх и алчност",
+  "fearGreed.market": "Нагласи на криптопазара",
+  "fearGreed.checked": "Последна проверка на {time}",
+  "fearGreed.credit": "Данни от CoinGecko",
+  "fearGreed.extremeFear": "Краен страх",
+  "fearGreed.fear": "Страх",
+  "fearGreed.neutral": "Неутрално",
+  "fearGreed.greed": "Алчност",
+  "fearGreed.extremeGreed": "Крайна алчност",
   "celebration.title": "Празничен режим",
   "celebration.description": "Показва ракета, ако избраната криптовалута е поскъпнала с поне 5% за последните 24 часа.",
   "celebration.rocketLabel": "Ракета при поскъпване",

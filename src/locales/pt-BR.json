@@ -1,4 +1,13 @@
 {
+  "fearGreed.title": "Medo e ganância",
+  "fearGreed.market": "Sentimento do mercado de criptomoedas",
+  "fearGreed.checked": "Última verificação em {time}",
+  "fearGreed.credit": "Dados fornecidos pela CoinGecko",
+  "fearGreed.extremeFear": "Medo extremo",
+  "fearGreed.fear": "Medo",
+  "fearGreed.neutral": "Neutro",
+  "fearGreed.greed": "Ganância",
+  "fearGreed.extremeGreed": "Ganância extrema",
   "celebration.title": "Modo de comemoração",
   "celebration.description": "Mostra um foguete quando a criptomoeda selecionada sobe pelo menos 5% nas últimas 24 horas.",
   "celebration.rocketLabel": "Foguete de comemoração",

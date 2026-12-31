@@ -1,4 +1,13 @@
 {
+  "fearGreed.title": "Fear & Greed",
+  "fearGreed.market": "Crypto market sentiment",
+  "fearGreed.checked": "Last checked {time}",
+  "fearGreed.credit": "Data provided by CoinGecko",
+  "fearGreed.extremeFear": "Extreme Fear",
+  "fearGreed.fear": "Fear",
+  "fearGreed.neutral": "Neutral",
+  "fearGreed.greed": "Greed",
+  "fearGreed.extremeGreed": "Extreme Greed",
   "celebration.title": "Celebration Mode",
   "celebration.description": "Shows a rocket when the selected token is up at least 5% over the past 24 hours.",
   "celebration.rocketLabel": "Celebration rocket",

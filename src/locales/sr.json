@@ -1,4 +1,13 @@
 {
+  "fearGreed.title": "Страх и похлепа",
+  "fearGreed.market": "Расположење на тржишту криптовалута",
+  "fearGreed.checked": "Последња провера {time}",
+  "fearGreed.credit": "Податке обезбеђује CoinGecko",
+  "fearGreed.extremeFear": "Екстремни страх",
+  "fearGreed.fear": "Страх",
+  "fearGreed.neutral": "Неутрално",
+  "fearGreed.greed": "Похлепа",
+  "fearGreed.extremeGreed": "Екстремна похлепа",
   "celebration.title": "Режим славља",
   "celebration.description": "Приказује ракету када цена изабране криптовалуте порасте за најмање 5% у последња 24 сата.",
   "celebration.rocketLabel": "Ракета при расту цене",

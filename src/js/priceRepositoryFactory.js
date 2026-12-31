@@ -22,7 +22,7 @@ globalThis.App.PriceRepositoryFactory = class PriceRepositoryFactory {
     }
 
     createRepository(cryptoType, period) {
-        const isCurrentPrice = period === 'NOW';
+        const isIndex = period === 'FEAR_GREED';
         const policy = App.CryptoTokens.getRefreshPolicy(period);
 
         const repository = new SuperRepo({
@@ -30,9 +30,14 @@ globalThis.App.PriceRepositoryFactory = class PriceRepositoryFactory {
             name: `prices-v2:${cryptoType}:${period}`,
             outOfDateAfter: policy.interval,
             request: () => this.request(period, cryptoType),
-            mapData: isCurrentPrice
-                ? this.mapCurrentPrice
-                : (data) => this.mapChartData(data, period),
+            mapData: (data) => {
+                if (isIndex) {
+                    return data;
+                }
+                return period === 'NOW'
+                    ? this.mapCurrentPrice(data)
+                    : this.mapChartData(data, period);
+            },
         });
 
         // Apply the same clock boundary to both our cache read and SuperRepo's
@@ -42,6 +47,14 @@ globalThis.App.PriceRepositoryFactory = class PriceRepositoryFactory {
             const status = await getCacheStatus();
             const nextRefreshAt = App.CryptoTokens.getNextRefreshAt(period, status.lastFetched);
             const now = Date.now();
+            if (
+                isIndex &&
+                (!App.PriceApi.isValidFearGreed(status.localData) ||
+                    nextRefreshAt === null ||
+                    status.lastFetched > now)
+            ) {
+                return { ...status, isDataUpToDate: false, localData: null, lastFetched: null };
+            }
             // Older ALL caches contain years only; refresh them to recover monthly labels.
             const hasLegacyAllLabels =
                 period === 'ALL' &&
@@ -65,7 +78,7 @@ globalThis.App.PriceRepositoryFactory = class PriceRepositoryFactory {
     async getData(cryptoType, period) {
         const repositoryKey = this.getRepositoryKey(cryptoType, period);
 
-        if (!App.CryptoTokens.getEndpointPath(cryptoType, period)) {
+        if (!App.CryptoTokens.isRepositoryRequest(cryptoType, period)) {
             return this.createResult({
                 error: new Error(`Unsupported price request: ${cryptoType}/${period}`),
                 repositoryKey,

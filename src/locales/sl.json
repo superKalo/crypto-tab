@@ -1,4 +1,13 @@
 {
+  "fearGreed.title": "Strah in pohlep",
+  "fearGreed.market": "Razpoloženje na trgu kriptovalut",
+  "fearGreed.checked": "Nazadnje preverjeno {time}",
+  "fearGreed.credit": "Vir podatkov je CoinGecko",
+  "fearGreed.extremeFear": "Skrajni strah",
+  "fearGreed.fear": "Strah",
+  "fearGreed.neutral": "Nevtralno",
+  "fearGreed.greed": "Pohlep",
+  "fearGreed.extremeGreed": "Skrajni pohlep",
   "celebration.title": "Način praznovanja",
   "celebration.description": "Prikaže raketo, ko cena izbrane kriptovalute v zadnjih 24 urah zraste za vsaj 5%.",
   "celebration.rocketLabel": "Raketa ob rasti cene",

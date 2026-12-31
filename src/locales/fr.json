@@ -1,4 +1,13 @@
 {
+  "fearGreed.title": "Peur et avidité",
+  "fearGreed.market": "Sentiment du marché des cryptomonnaies",
+  "fearGreed.checked": "Dernière vérification le {time}",
+  "fearGreed.credit": "Données fournies par CoinGecko",
+  "fearGreed.extremeFear": "Peur extrême",
+  "fearGreed.fear": "Peur",
+  "fearGreed.neutral": "Neutre",
+  "fearGreed.greed": "Avidité",
+  "fearGreed.extremeGreed": "Avidité extrême",
   "celebration.title": "Mode festif",
   "celebration.description": "Affiche une fusée si le cours de la crypto sélectionnée a gagné au moins 5% sur les dernières 24 heures.",
   "celebration.rocketLabel": "Fusée de célébration",

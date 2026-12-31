@@ -1,4 +1,13 @@
 {
+  "fearGreed.title": "Paura e avidità",
+  "fearGreed.market": "Sentimento del mercato delle criptovalute",
+  "fearGreed.checked": "Ultima verifica il {time}",
+  "fearGreed.credit": "Dati forniti da CoinGecko",
+  "fearGreed.extremeFear": "Paura estrema",
+  "fearGreed.fear": "Paura",
+  "fearGreed.neutral": "Neutrale",
+  "fearGreed.greed": "Avidità",
+  "fearGreed.extremeGreed": "Avidità estrema",
   "celebration.title": "Modalità festa",
   "celebration.description": "Mostra un razzo se la criptovaluta selezionata è salita di almeno il 5% nelle ultime 24 ore.",
   "celebration.rocketLabel": "Razzo per il rialzo",

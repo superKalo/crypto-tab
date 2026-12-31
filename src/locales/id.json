@@ -1,4 +1,13 @@
 {
+  "fearGreed.title": "Ketakutan & Keserakahan",
+  "fearGreed.market": "Sentimen pasar kripto",
+  "fearGreed.checked": "Terakhir diperiksa {time}",
+  "fearGreed.credit": "Data disediakan oleh CoinGecko",
+  "fearGreed.extremeFear": "Ketakutan ekstrem",
+  "fearGreed.fear": "Ketakutan",
+  "fearGreed.neutral": "Netral",
+  "fearGreed.greed": "Keserakahan",
+  "fearGreed.extremeGreed": "Keserakahan ekstrem",
   "celebration.title": "Mode perayaan",
   "celebration.description": "Menampilkan roket saat harga token pilihan naik setidaknya 5% dalam 24 jam terakhir.",
   "celebration.rocketLabel": "Roket perayaan",
